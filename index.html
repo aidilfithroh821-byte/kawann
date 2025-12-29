@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahabat Lama</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background:
+          linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("foto/foto3.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: rgba(120, 72, 52, 0.95);
+        color: white;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar .logo {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      .navbar ul li a:hover {
+        background-color: #f4d19b;
+        color: #5a3424;
+      }
+
+      .content,
+      .content-kenangan,
+      .content-cerita,
+      .content-pesan {
+        background: rgba(255, 255, 255, 0.92);
+        padding: 40px;
+        max-width: 800px;
+        margin: 40px auto;
+        border-radius: 12px;
+        line-height: 1.8;
+        font-size: 18px;
+        text-align: justify;
+      }
+
+      h2 {
+        color: #784834;
+      }
+
+      footer {
+        background-color: rgba(120, 72, 52, 0.95);
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: white;
+      }
+
+      .jam-digital {
+        background-color: #5a3424;
+        padding: 8px 14px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      .jam-digital .tanggal {
+        font-size: 12px;
+      }
+
+      .jam-digital .waktu {
+        font-size: 15px;
+      }
+
+      .img-artikel {
+        width: 140px;
+        float: left;
+        margin: 0 15px 10px 0;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="navbar">
+      <div class="logo">SAHABAT LAMA</div>
+
+      <ul>
+        <li><a href="#Beranda">Beranda</a></li>
+        <li><a href="#Kenangan">Kenangan</a></li>
+        <li><a href="#Cerita">Cerita</a></li>
+        <li><a href="#Pesan">Pesan</a></li>
+      </ul>
+
+      <div class="jam-digital">
+        <div class="tanggal" id="tanggal"></div>
+        <div class="waktu" id="jam"></div>
+      </div>
+    </div>
+
+    <div id="Beranda" class="content">
+      <h2>Sahabat Lama</h2>
+      <img src="foto/foto3.jpeg" width="300" height="300">
+      <p>
+        Sahabat lama adalah mereka yang pernah berjalan bersama kita
+        di masa lalu, berbagi tawa, cerita, dan mimpi sederhana.
+        Walau waktu memisahkan, kenangan tentang mereka
+        tetap hidup di hati.
+      </p>
+    </div>
+
+    <div id="Kenangan" class="content-kenangan">
+      <h2>Kenangan Bersama</h2>
+      <img src="foto/foto7.jpeg" width="300" height="300" >
+      <p>
+        Duduk di bangku yang sama, tertawa tanpa alasan,
+        dan berbagi cerita kecil yang kini terasa sangat berharga.
+      </p>
+    </div>
+
+    <div id="Cerita" class="content-cerita">
+      <h2>Cerita yang Tak Terlupa</h2>
+      <img src="foto/foto5.jpeg" width="300" height="600" >
+      <p>
+        Setiap detik yang berlalu, jam terus berdetak,
+        mengingatkan bahwa persahabatan sejati
+        tak pernah benar-benar berakhir.
+      </p>
+    </div>
+
+    <div id="Pesan" class="content-pesan">
+      <h2>Pesan untuk Sahabat</h2>
+      <img src="foto/foto3.jpeg" width="300" height="300">
+      <p>
+        Jika suatu hari kita bertemu kembali,
+        semoga senyum yang sama masih tersisa,
+        dan cerita lama kembali hidup.
+      </p>
+    </div>
+
+    <footer>© Aidil Fithroh</footer>
+
+    <script>
+      function updateJam() {
+        const now = new Date();
+        let jam = String(now.getHours()).padStart(2, "0");
+        let menit = String(now.getMinutes()).padStart(2, "0");
+        let detik = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("jam").innerHTML =
+          jam + ":" + menit + ":" + detik + " WIB";
+
+        const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+                       "Juli","Agustus","September","Oktober","November","Desember"];
+
+        document.getElementById("tanggal").innerHTML =
+          hari[now.getDay()] + ", " +
+          now.getDate() + " " +
+          bulan[now.getMonth()] + " " +
+          now.getFullYear();
+      }
+
+      setInterval(updateJam, 1000);
+      updateJam();
+    </script>
+  </body>
+</html>
